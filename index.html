@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Website Example</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">ResponsiveSite</div>
+                <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+                <nav id="nav-menu">
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Welcome to Our Responsive Website</h1>
+            <p>This is a demonstration of how to make a website mobile-friendly using CSS media queries. The layout adapts beautifully to different screen sizes.</p>
+            <a href="#features" class="cta-button">Explore Features</a>
+        </div>
+    </section>
+
+    <main>
+        <div class="container">
+            <div class="content-grid">
+                <article class="article">
+                    <h2>Responsive Web Design</h2>
+                    <p>Responsive web design is an approach to web design that makes web pages render well on a variety of devices and window or screen sizes. This ensures that users have a good viewing experience regardless of the device they're using.</p>
+                    <p>The key principles include flexible layouts, flexible images and media, and CSS media queries. Media queries allow us to apply different styles based on device characteristics like screen width, height, and orientation.</p>
+                    <p>By implementing responsive design, we create websites that work seamlessly across desktop computers, tablets, and mobile phones, providing an optimal user experience for everyone.</p>
+                </article>
+                
+                <aside class="sidebar">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#responsive">Responsive Design</a></li>
+                        <li><a href="#mobile">Mobile Optimization</a></li>
+                        <li><a href="#css">CSS Media Queries</a></li>
+                        <li><a href="#testing">Testing Tools</a></li>
+                        <li><a href="#best-practices">Best Practices</a></li>
+                    </ul>
+                    
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">CSS Grid Guide</a></li>
+                        <li><a href="#">Flexbox Tutorial</a></li>
+                        <li><a href="#">Chrome DevTools</a></li>
+                        <li><a href="#">Viewport Meta Tag</a></li>
+                    </ul>
+                </aside>
+            </div>
+
+            <section class="features" id="features">
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile First</h3>
+                    <p>Designed with mobile devices as the primary focus, ensuring optimal performance on smaller screens.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💻</div>
+                    <h3>Cross-Platform</h3>
+                    <p>Works seamlessly across all devices - desktops, tablets, and smartphones with consistent experience.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Fast Loading</h3>
+                    <p>Optimized for speed with efficient CSS and images that scale appropriately for each device.</p>
+                </div>
+            </section>
+
+            <section class="gallery">
+                <img src="programming.png" alt="Gallery Image 1">
+                <img src="langauges.png" alt="Gallery Image 2">
+                <img src="code.jpg" alt="Gallery Image 3">
+                <img src="tools.png" alt="Gallery Image 4">
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 ResponsiveSite. Demonstrating mobile-friendly web design with CSS media queries.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('nav-menu');
+            nav.classList.toggle('active');
+        }
+
+        // Close menu when clicking on a link (mobile)
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('nav-menu').classList.remove('active');
+            });
+        });
+
+        // Close menu when clicking outside (mobile)
+        document.addEventListener('click', (e) => {
+            const nav = document.getElementById('nav-menu');
+            const toggle = document.querySelector('.menu-toggle');
+            
+            if (!nav.contains(e.target) && !toggle.contains(e.target)) {
+                nav.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
